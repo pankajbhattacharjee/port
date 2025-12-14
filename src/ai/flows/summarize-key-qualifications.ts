@@ -15,48 +15,32 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const SummarizeKeyQualificationsInputSchema = z
-  .string()
-  .describe('The full text content of a resume or CV.');
-export type SummarizeKeyQualificationsInput = z.infer<
-  typeof SummarizeKeyQualificationsInputSchema
->;
+export type SummarizeKeyQualificationsInput = z.infer<typeof z.string>;
+export type SummarizeKeyQualificationsOutput = z.infer<typeof z.string>;
 
-const SummarizeKeyQualificationsOutputSchema = z
-  .string()
-  .describe(
-    'A concise summary of the most impressive qualifications, extracted from the input resume/CV.'
-  );
-export type SummarizeKeyQualificationsOutput = z.infer<
-  typeof SummarizeKeyQualificationsOutputSchema
->;
+const summarizeKeyQualificationsFlow = ai.defineFlow(
+  {
+    name: 'summarizeKeyQualificationsFlow',
+    inputSchema: z.string(),
+    outputSchema: z.string(),
+  },
+  async (resumeText) => {
+    const llmResponse = await ai.generate({
+      prompt: `You are an expert resume/CV summarizer. Your task is to identify the most impressive qualifications from the provided text and create a concise summary highlighting those qualifications. Focus on skills, experiences, and certifications that would be most relevant and appealing to potential employers or collaborators.
+
+Resume/CV Text:
+${resumeText}
+
+Summary of Key Qualifications:`,
+      model: 'googleai/gemini-2.5-flash',
+    });
+
+    return llmResponse.text || '';
+  }
+);
 
 export async function summarizeKeyQualifications(
   input: SummarizeKeyQualificationsInput
 ): Promise<SummarizeKeyQualificationsOutput> {
   return summarizeKeyQualificationsFlow(input);
 }
-
-const summarizeKeyQualificationsPrompt = ai.definePrompt({
-  name: 'summarizeKeyQualificationsPrompt',
-  input: {schema: SummarizeKeyQualificationsInputSchema},
-  output: {schema: SummarizeKeyQualificationsOutputSchema},
-  prompt: `You are an expert resume/CV summarizer. Your task is to identify the most impressive qualifications from the provided text and create a concise summary highlighting those qualifications. Focus on skills, experiences, and certifications that would be most relevant and appealing to potential employers or collaborators.
-
-Resume/CV Text:
-{{{input}}}
-
-Summary of Key Qualifications:`,
-});
-
-const summarizeKeyQualificationsFlow = ai.defineFlow(
-  {
-    name: 'summarizeKeyQualificationsFlow',
-    inputSchema: SummarizeKeyQualificationsInputSchema,
-    outputSchema: SummarizeKeyQualificationsOutputSchema,
-  },
-  async input => {
-    const response = await summarizeKeyQualificationsPrompt(input);
-    return response.output?.text || '';
-  }
-);
