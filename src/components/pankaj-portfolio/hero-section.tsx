@@ -25,7 +25,7 @@ export default function HeroSection({
       <div className="container grid items-center gap-10 px-4 md:grid-cols-2 md:px-6 lg:gap-16">
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
           {profileImage && (
-            <div className="relative mb-6 h-64 w-64 overflow-hidden rounded-xl border-4 border-card shadow-lg md:h-80 md:w-80">
+            <div className="relative mb-6 h-80 w-80 overflow-hidden rounded-xl border-4 border-card shadow-lg md:h-96 md:w-96">
               <Image
                 src={profileImage.imageUrl}
                 alt={profileImage.description}
