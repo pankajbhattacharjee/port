@@ -25,12 +25,12 @@ export default function HeroSection({
       <div className="container grid items-center gap-10 px-4 md:grid-cols-2 md:px-6 lg:gap-16">
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
           {profileImage && (
-            <div className="relative mb-6 h-80 w-80 overflow-hidden rounded-xl border-4 border-card shadow-lg md:h-96 md:w-96">
+            <div className="relative mb-6 h-96 w-96 overflow-hidden rounded-xl border-4 border-card shadow-lg md:h-[32rem] md:w-[32rem]">
               <Image
                 src={profileImage.imageUrl}
                 alt={profileImage.description}
                 fill
-                className="object-cover"
+                className="object-contain"
                 data-ai-hint={profileImage.imageHint}
                 priority
               />
