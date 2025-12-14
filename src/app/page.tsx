@@ -1,4 +1,3 @@
-import { summarizeKeyQualifications } from '@/ai/flows/summarize-key-qualifications';
 import { personalData } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Header from '@/components/pankaj-portfolio/header';
@@ -11,7 +10,6 @@ import EducationSection from '@/components/pankaj-portfolio/education-section';
 import ContactSection from '@/components/pankaj-portfolio/contact-section';
 
 export default async function Home() {
-  const keyQualifications = await summarizeKeyQualifications(personalData.summary);
   const profileImage = PlaceHolderImages.find(img => img.id === 'pankaj-profile');
 
   return (
@@ -23,7 +21,7 @@ export default async function Home() {
           title={personalData.title}
           subtitle={personalData.subtitle}
           location={personalData.location}
-          keyQualifications={keyQualifications}
+          keyQualifications={personalData.keyQualifications}
           profileImage={profileImage}
         />
         <AboutSection summary={personalData.summary} />

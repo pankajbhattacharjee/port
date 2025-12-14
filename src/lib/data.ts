@@ -10,6 +10,7 @@ My passion for technology drives me to continually learn and adapt to new trends
 During my studies, I have been involved in multiple projects, ranging from developing small-scale applications to collaborating on larger team-based projects. These experiences have not only strengthened my technical skills but also my ability to work effectively in a team, communicate complex ideas clearly, and manage time efficiently.
 I am particularly interested in areas such as artificial intelligence, machine learning, and cybersecurity, and I am eager to further explore these fields through internships, research opportunities, and real-world applications.
 As I continue to grow in my field, I am excited to contribute to cutting-edge projects, learn from industry professionals, and make a meaningful impact in the world of technology.`,
+  keyQualifications: 'With a foundation in Computer Science Engineering, I have cultivated a strong skill set in software development, algorithms, and data structures. My experience spans multiple programming languages including Python, Java, and C++, and extends to practical applications in web development, databases, and cloud computing. I am passionate about technology and have a keen interest in artificial intelligence, machine learning, and cybersecurity.',
   contact: {
     location: 'Kolkata',
     links: [
