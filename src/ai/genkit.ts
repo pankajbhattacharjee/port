@@ -1,3 +1,6 @@
+import { config } from 'dotenv';
+config({ path: process.cwd() + '/.env' });
+
 import {genkit} from 'genkit';
 import {googleAI} from '@genkit-ai/google-genai';
 

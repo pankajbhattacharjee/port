@@ -44,7 +44,7 @@ const summarizeKeyQualificationsPrompt = ai.definePrompt({
   prompt: `You are an expert resume/CV summarizer. Your task is to identify the most impressive qualifications from the provided text and create a concise summary highlighting those qualifications. Focus on skills, experiences, and certifications that would be most relevant and appealing to potential employers or collaborators.
 
 Resume/CV Text:
-{{input}}
+{{{input}}}
 
 Summary of Key Qualifications:`,
 });
@@ -56,7 +56,7 @@ const summarizeKeyQualificationsFlow = ai.defineFlow(
     outputSchema: SummarizeKeyQualificationsOutputSchema,
   },
   async input => {
-    const {text} = await summarizeKeyQualificationsPrompt(input);
-    return text!;
+    const response = await summarizeKeyQualificationsPrompt(input);
+    return response.output?.text || '';
   }
 );
