@@ -24,18 +24,6 @@ export default function HeroSection({
     <section className="w-full bg-secondary py-20 md:py-32 lg:py-40">
       <div className="container grid items-center gap-10 px-4 md:grid-cols-2 md:px-6 lg:gap-16">
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
-          {profileImage && (
-            <div className="relative mb-6 h-96 w-96 overflow-hidden rounded-xl border-4 border-card shadow-lg md:h-[32rem] md:w-[32rem]">
-              <Image
-                src={profileImage.imageUrl}
-                alt={profileImage.description}
-                fill
-                className="object-contain"
-                data-ai-hint={profileImage.imageHint}
-                priority
-              />
-            </div>
-          )}
           <div className="space-y-2">
             <h1 className="font-headline text-4xl font-bold tracking-tighter text-primary sm:text-5xl md:text-6xl">
               {name}
@@ -48,8 +36,20 @@ export default function HeroSection({
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-center">
-          <Card className="w-full max-w-md shadow-2xl transition-transform duration-300 hover:scale-105">
+        <div className="grid gap-10 md:grid-cols-1">
+          {profileImage && (
+            <div className="relative mx-auto h-96 w-96 overflow-hidden rounded-xl border-4 border-card shadow-lg md:h-[32rem] md:w-full">
+              <Image
+                src={profileImage.imageUrl}
+                alt={profileImage.description}
+                fill
+                className="object-contain"
+                data-ai-hint={profileImage.imageHint}
+                priority
+              />
+            </div>
+          )}
+          <Card className="w-full max-w-md self-start shadow-2xl transition-transform duration-300 hover:scale-105">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <BrainCircuit className="h-8 w-8 text-primary" />
